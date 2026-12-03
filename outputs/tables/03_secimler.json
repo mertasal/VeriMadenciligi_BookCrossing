@@ -1,0 +1,7 @@
+{
+  "min_kullanici": 1,
+  "min_kitap": 1,
+  "normalizasyon": "yok",
+  "yil_doldurma": "Yazar → yayınevi → genel",
+  "yas_doldurma": "Ülke medyanı"
+}

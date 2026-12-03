@@ -1,0 +1,6 @@
+,MAE (yıl),RMSE (yıl)
+Ortalama,11.22,13.68
+Medyan,11.02,13.95
+Mod,13.03,17.4
+Ülke medyanı,10.52,13.39
+Random Forest (tahmin tabanlı),10.64,13.21

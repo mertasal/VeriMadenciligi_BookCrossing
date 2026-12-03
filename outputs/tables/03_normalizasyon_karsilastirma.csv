@@ -1,0 +1,25 @@
+,,min,max,mean,std
+Ham,acik_puan_sayisi,1.0,6599.0,5.065,36.646
+Ham,ortuk_sayisi,0.0,7533.0,9.666,83.848
+Ham,ort_puan,1.0,10.0,7.453,1.636
+Ham,yas_doldurulmus,5.0,100.0,35.23,10.831
+Min-Max,acik_puan_sayisi,0.0,1.0,0.001,0.006
+Min-Max,ortuk_sayisi,0.0,1.0,0.001,0.011
+Min-Max,ort_puan,0.0,1.0,0.717,0.182
+Min-Max,yas_doldurulmus,0.0,1.0,0.318,0.114
+Z-Score,acik_puan_sayisi,-0.111,179.937,0.0,1.0
+Z-Score,ortuk_sayisi,-0.115,89.726,-0.0,1.0
+Z-Score,ort_puan,-3.946,1.557,0.0,1.0
+Z-Score,yas_doldurulmus,-2.791,5.98,0.0,1.0
+Decimal Scaling,acik_puan_sayisi,0.0,0.66,0.001,0.004
+Decimal Scaling,ortuk_sayisi,0.0,0.753,0.001,0.008
+Decimal Scaling,ort_puan,0.01,0.1,0.075,0.016
+Decimal Scaling,yas_doldurulmus,0.005,0.1,0.035,0.011
+MAD standardizasyonu,acik_puan_sayisi,-0.684,1110.067,0.0,6.169
+MAD standardizasyonu,ortuk_sayisi,-0.625,486.258,-0.0,5.419
+MAD standardizasyonu,ort_puan,-5.036,1.987,0.0,1.276
+MAD standardizasyonu,yas_doldurulmus,-4.055,8.689,0.0,1.453
+log(1+x),acik_puan_sayisi,0.693,8.795,1.164,0.79
+log(1+x),ortuk_sayisi,0.0,8.927,0.771,1.184
+log(1+x),ort_puan,0.693,2.398,2.112,0.226
+log(1+x),yas_doldurulmus,1.792,4.615,3.546,0.302

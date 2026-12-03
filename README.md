@@ -38,7 +38,7 @@ Python 3.14 ile test edildi. Tüm rastgele işlemler `SEED = 42` ile sabitlenmi�
 
 - [x] 01_eda — veriyi tanıma, istatistik, temel görselleştirme, sorun envanteri
 - [x] 02_deney1_baseline — ham veri + SVD++ (RMSE 1,657 · MAE 1,275); test bölmesi data/processed/bolme_test.csv
-- [ ] 03_preprocessing
+- [x] 03_preprocessing — temizleme, bütünleştirme, entity identification, dönüştürme, ayrıklaştırma, indirgeme, doğrulama ile seçimler
 - [ ] 04_deney2
 - [ ] 05_ek_deneyler
 - [ ] Sunum

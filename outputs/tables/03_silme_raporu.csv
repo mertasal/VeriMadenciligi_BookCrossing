@@ -1,0 +1,6 @@
+adım,tablo,önce,sonra,silinen,oran_%,neden
+Books: tekrarlanan kitap kaydı (ISBN'de x/X farkı),Books,271360,271046,314,0.116,"Aynı ISBN, yazar, yıl ve yayınevi; kayıt iki kez girilmiş. Küçük x'li ISBN'e verilen puanlar büyük harfe çevrilerek korunan kayda bağlanır"
+Books: URL kolonları + ham yıl kolonu (KOLON),Books (kolon),12,8,4,33.333,URL'ler ilgisiz ve ISBN'den türetilebilir; ham yıl kolonunun yerini temizlenmiş 'yil' aldı
+"Eğitim: test ile aynı (kullanıcı, eser) çifti",Eğitim,346936,346590,346,0.1,Aynı eserin başka baskısı testte; tutulsaydı model test cevabını eğitimde görmüş olurdu (sızıntı)
+"Eğitim: tekrar eden (kullanıcı, eser) çifti → ortalama",Eğitim,346590,345990,600,0.173,"Aynı kullanıcının aynı esere verdiği birden fazla puan tek satırda ortalandı (bilgi özetlendi, puan kaybolmadı)"
+Users: ham Location ve Age kolonları (KOLON),Users (kolon),11,9,2,18.182,sehir/eyalet/ulke ve yas/yas_doldurulmus kolonlarıyla tamamen temsil ediliyorlar (fazlalık)

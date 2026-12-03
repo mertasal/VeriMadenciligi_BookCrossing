@@ -2,6 +2,7 @@
 Metin, ISBN ve ülke temizliği için küçük yardımcı fonksiyonlar.
 Her fonksiyon tek bir değeri alır ve düzeltilmiş halini döndürür; DataFrame'e .map() ile uygulanır.
 """
+import difflib
 import html
 import re
 
@@ -95,20 +96,33 @@ ULKE_ESLEME = {
     "st. vincent and the grenadines": "saint vincent and the grenadines",
     "micronesia": "micronesia, federated states of", "alderney": "guernsey", "le canada": "canada",
     "london": "united kingdom", "monterrey": "mexico", "calabria": "italy", "phils": "philippines",
+    "美国": "united states", "palestine": "palestine, state of", "republic of korea": "south korea",
+    "canda": "canada", "people`s republic of china": "china",
 }
+# Yazım hatası düzeltmede aday listesi: kısa ve yaygın adlar. Resmi adlar ('Republic of Kenya') dahil edilmez,
+# çünkü 'republic of korea' gibi değerleri yanlış ülkeye bağlarlar.
+GECERLI_ADLAR = sorted({getattr(c, a).lower() for c in pycountry.countries
+                        for a in ("name", "common_name") if hasattr(c, a)})
+
 # 2004'te var olan ama bugünkü ISO listesinde olmayan ülkeler → olduğu gibi korunur
 TARIHI_ULKELER = {"yugoslavia", "serbia and montenegro", "netherlands antilles", "kosovo"}
 
 
 def ulke_standardize(s):
     """Ham ülke yazısını standart İngilizce ada çevirir; ülke değilse None döndürür."""
-    s = metin_onar(s).strip().strip('"').strip().lower()
-    if s in ("", "n/a", "na", "none", "-"):
+    s = metin_onar(s).lower().strip(" \"'.,;:!?-")        # baştaki/sondaki tırnak ve noktalama
+    s = re.sub(r"\s*/\s*", " and ", s)                     # 'trinidad/tobago' → 'trinidad and tobago'
+    if s in ("", "n/a", "na", "none"):
         return None
     s = ULKE_ESLEME.get(s, s)
     if s in TARIHI_ULKELER:
         return s
     try:
-        return pycountry.countries.lookup(s).name.lower()   # ad, resmi ad, 2/3 harfli kod kabul edilir
+        ulke = pycountry.countries.lookup(s)                # ad, resmi ad, 2/3 harfli kod kabul edilir
     except LookupError:
-        return None                                          # 'space', 'universe', 'c' gibi ülke olmayan değerler
+        # Yazım hatası: en az 6 harfli ve geçerli bir ada %88+ benzeyen değer o ülke sayılır ('united statea')
+        yakin = difflib.get_close_matches(s, GECERLI_ADLAR, n=1, cutoff=0.88) if len(s) >= 6 else []
+        if not yakin:
+            return None                                      # 'space', 'universe', 'c' gibi ülke olmayan değerler
+        ulke = pycountry.countries.lookup(yakin[0])
+    return getattr(ulke, "common_name", ulke.name).lower()  # 'Korea, Republic of' yerine 'South Korea' 

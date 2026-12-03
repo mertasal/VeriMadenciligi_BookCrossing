@@ -1,0 +1,23 @@
+özellik,ön işleme öncesi,ön işleme sonrası,yöntem
+Eğitim kaydı (modele giren),346936.0,345990.0,Test çakışması + tekrar birleştirme (seyrek filtre uygulanmadı)
+Eğitimdeki kullanıcı,68312.0,68310.0,Test çakışması (seyrek filtre uygulanmadı)
+Eğitimdeki kitap,158852.0,147386.0,Entity identification (seyrek filtre uygulanmadı)
+Test kaydı,86735.0,86735.0,Değişmedi (kural)
+Testte eğitimde olmayan kitap (%),32.68,30.1,Entity identification (aynı eserin başka baskısı eğitimde)
+Toplam puan kaydı (0'lar dahil),1149780.0,1149780.0,Hiç puan silinmedi (karar A)
+Users özellik sayısı,3.0,9.0,"Konum ayrıştırma, yaş temizleme, yaş grubu, bayraklar"
+Books özellik sayısı,8.0,12.0,"URL kaldırma; anahtarlar, kitap_id, onyıl, dönem eklendi"
+Eksik yaş,110762.0,0.0,"Aykırı → NaN, Ülke medyanı ile doldurma"
+Bilinmeyen ülke (gizli eksik dahil),4595.0,4963.0,Standardizasyon; ülke olmayan değerler bilinmiyor sayıldı
+Eksik yazar/yayınevi,3.0,0.0,Sabit değer ('Bilinmiyor')
+Aykırı yaş (<5 veya >100),1248.0,0.0,Alan kuralı → NaN → doldurma
+"Hatalı yayın yılı (0, >2006, kayık)",4644.0,0.0,Düzeltme + Yazar → yayınevi → genel
+Farklı takvimdeki yıl,2.0,0.0,Hicri Şemsi → Miladi (+621)
+Farklı ülke yazımı,708.0,204.0,Eşleme tablosu + pycountry
+HTML kodlu metin hücresi,20956.0,0.0,html.unescape
+Bozuk karakterli metin hücresi,10515.0,675.0,ftfy + çift kat onarım
+Biçimi geçersiz ISBN (Ratings),10798.0,9102.0,Kanıta dayalı ISBN onarımı
+Aynı kitabın fazladan ISBN'i,25403.0,0.0,Entity identification (kitap_id)
+Tekrarlanan kitap kaydı (x/X farkı),314.0,0.0,Doğrulandıktan sonra kopya silindi
+Tam tekrar satır (birebir aynı),0.0,0.0,Yoktu
+"Veri boyutu (MB, CSV)",102.0,162.8,İşlenmiş dosyalar ek kolonlar içerir
