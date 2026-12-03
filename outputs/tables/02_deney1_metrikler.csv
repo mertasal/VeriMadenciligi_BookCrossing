@@ -1,0 +1,16 @@
+,Deney I
+RMSE,1.657
+MAE,1.2746
+Precision@5,0.6927
+Recall@5,0.685
+F1@5,0.6888
+NDCG@5,0.9596
+HitRate@5,0.9993
+Precision@10,0.6914
+Recall@10,0.7051
+F1@10,0.6982
+NDCG@10,0.9647
+HitRate@10,0.9998
+Eğitim süresi (sn),219.6366
+Tahmin süresi (sn),14.6975
+(Referans) Ortalama tahmini RMSE,1.8503

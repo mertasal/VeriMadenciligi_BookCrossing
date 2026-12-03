@@ -15,6 +15,7 @@ data/processed/    Ön işlenmiş veri (03 not defteri üretir)
 notebooks/         01_eda → 02_deney1_baseline → 03_preprocessing → 04_deney2 → 05_ek_deneyler
 outputs/figures/   Tüm grafikler (PNG)
 outputs/tables/    İstatistik ve sonuç tabloları (CSV)
+src/ortak.py       İki deneyin ORTAK kodu: bölme, SVD++ parametreleri, metrikler
 ```
 
 ## Kurulum ve çalıştırma (Windows)
@@ -36,7 +37,7 @@ Python 3.14 ile test edildi. Tüm rastgele işlemler `SEED = 42` ile sabitlenmi�
 ## Durum
 
 - [x] 01_eda — veriyi tanıma, istatistik, temel görselleştirme, sorun envanteri
-- [ ] 02_deney1_baseline
+- [x] 02_deney1_baseline — ham veri + SVD++ (RMSE 1,657 · MAE 1,275); test bölmesi data/processed/bolme_test.csv
 - [ ] 03_preprocessing
 - [ ] 04_deney2
 - [ ] 05_ek_deneyler

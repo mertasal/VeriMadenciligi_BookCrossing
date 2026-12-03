@@ -1,0 +1,5 @@
+durum,adet,RMSE,MAE
+ikisi de biliniyor,51392.0,1.641,1.2635
+ikisi de yeni,2959.0,1.9766,1.5599
+sadece kitap biliniyor,6998.0,1.7353,1.3372
+sadece kullanıcı biliniyor,25386.0,1.6262,1.2466
