@@ -58,16 +58,21 @@ def bolmeyi_oku():
     return oku("bolme_egitim.csv"), oku("bolme_test.csv")
 
 
-def svdpp_egit(egitim_df, kullanici="User-ID", kitap="ISBN", puan="puan", olcek=(1, 10)):
+def svdpp_egit(egitim_df, kullanici="User-ID", kitap="ISBN", puan="puan", olcek=(1, 10), tohum=None):
     """Eğitim tablosundan Surprise eğitim seti kurar ve SVD++ modelini eğitir.
 
     olcek: puanların alabileceği en küçük ve en büyük değer. Tahminler bu aralığa kırpılır.
+    tohum: sadece "sonuç rastgelelikten ne kadar etkileniyor?" analizi için. Verilmezse SEED (42) kullanılır.
+           Tohum bir model parametresi değildir; faktörlerin rastgele başlangıç değerlerini belirler.
     Döndürür: (model, eğitim süresi saniye)
     """
     reader = Reader(rating_scale=olcek)
     veri = Dataset.load_from_df(egitim_df[[kullanici, kitap, puan]], reader)
     trainset = veri.build_full_trainset()          # tüm eğitim verisi modele verilir
-    model = SVDpp(**MODEL_PARAMETRELERI)
+    parametreler = dict(MODEL_PARAMETRELERI)
+    if tohum is not None:
+        parametreler["random_state"] = tohum
+    model = SVDpp(**parametreler)
     baslangic = time.time()
     model.fit(trainset)
     return model, time.time() - baslangic
