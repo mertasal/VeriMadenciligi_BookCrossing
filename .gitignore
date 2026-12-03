@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Veri dosyalari buyuk; Kaggle linkinden indirilir, teslimde ayrica verilir
+data/raw/
+data/processed/

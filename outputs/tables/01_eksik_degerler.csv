@@ -1,0 +1,15 @@
+,tablo,eksik_sayi,eksik_oran_%
+User-ID,Users,0,0.0
+Location,Users,0,0.0
+Age,Users,110762,39.72
+ISBN,Books,0,0.0
+Book-Title,Books,0,0.0
+Book-Author,Books,1,0.0
+Year-Of-Publication,Books,0,0.0
+Publisher,Books,2,0.001
+Image-URL-S,Books,0,0.0
+Image-URL-M,Books,0,0.0
+Image-URL-L,Books,3,0.001
+User-ID,Ratings,0,0.0
+ISBN,Ratings,0,0.0
+Book-Rating,Ratings,0,0.0

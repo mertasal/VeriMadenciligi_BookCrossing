@@ -1,0 +1,20 @@
+tablo,problem,etkilenen_kayit,planlanan_cozum,kayit_silinir_mi
+Users,Age eksik,110762,Doldurma (medyan / tahmin tabanlı karşılaştırması),Hayır
+Users,Age aykırı (<5 veya >100),1248,NaN yap + doldur,Hayır
+Users,Location 'n/a' / boş ülke,13464,"Şehir/eyalet/ülke ayrıştır, 'bilinmiyor' etiketi",Hayır
+Users,Ülke yazım tutarsızlığı,709,Eşleme tablosu ile standardizasyon,Hayır
+Books,Kaymış kolonlu satır,3,Kolonları doğru yere taşı,Hayır
+Books,Yıl = 0,4618,NaN yap + doldur,Hayır
+Books,Yıl > 2006 (gelecek),23,NaN yap + doldur,Hayır
+Books,HTML entity (&amp; vb.),20956,html.unescape,Hayır
+Books,Bozuk karakter (mojibake),10515,Encoding onarımı,Hayır
+Books,Yayınevi/yazar yazım farkı,16808,"Küçük harf, noktalama, boşluk normalizasyonu",Hayır
+Books,Eksik yazar/yayınevi,3,'Bilinmiyor' ile doldur,Hayır
+Books,3 URL kolonu (ilgisiz/fazlalık),3,Kolonu kaldır,Kolon (kayıt değil)
+Books,Aynı kitap – farklı ISBN,23121,Entity identification: puanları tek ISBN'de birleştir,Hayır (birleştirme)
+Books,Küçük harf 'x' ISBN,411,Büyük harfe çevir,Hayır
+Ratings,0 puan (implicit),716109,"Açık puandan ayır, SVD++ implicit bilgisi olarak kullan",Hayır
+Ratings,Books'ta olmayan ISBN,118644,Tut (model sadece ISBN kullanır),Hayır
+Ratings,Geçersiz formatlı ISBN,10798,Düzeltilebilenleri düzelt,Hayır
+Ratings,Seyreklik / long-tail,197045,Seyrek filtreleme (SADECE train),"Sadece train'den, raporlanacak"
+Tümü,Tam tekrar satır,0,Yok → işlem gerekmez,—

@@ -1,0 +1,18 @@
+,deger
+adet,433671.0
+ortalama (mean),7.6011
+kitap ortalamalarının basit ortalaması,7.4913
+kitap ortalamalarının ağırlıklı ortalaması (ağırlık=puan sayısı),7.6011
+kırpılmış ortalama (%10),7.7308
+medyan,8.0
+mod,8.0
+varyans,3.3996
+standart sapma,1.8438
+ortalama mutlak sapma (MAD),1.4963
+min,1.0
+Q1,7.0
+Q3,9.0
+max,10.0
+IQR,2.0
+çarpıklık (skewness),-0.6556
+basıklık (kurtosis),0.1347
