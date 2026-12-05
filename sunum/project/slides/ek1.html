@@ -1,0 +1,12 @@
+<section id="ek1">
+<p class="ust">Ek Deney 1</p>
+<h2>0'lar puan sayılsaydı model çökerdi</h2>
+<p class="giris">Deney I'in eğitimine 716.109 sıfır puan eklendi (ölçek 0–10); test seti aynı.</p>
+<img class="sekil" src="{{05_ek1_sifirlar}}" alt="Solda tahmin dağılımları: sıfırlı model tahminleri 3 civarında, Deney I tahminleri 7–8 civarında. Sağda RMSE ve MAE: sıfırlı modelde 5,06 ve 4,43, Deney I'de 1,66 ve 1,27." style="width:1250px; height:385px; align-self:center;">
+<div class="kartlar" style="margin-top:32px;">
+<div class="kart"><p class="sayi-orta">5,06</p><p>RMSE (Deney I: 1,66); herkese ortalama söyleyen yöntemden (1,85) bile kötü</p></div>
+<div class="kart mavi-ust"><p class="sayi-orta mavi">3,33</p><p>ortalama tahmin; gerçek test ortalaması 7,60</p></div>
+<div class="kart"><p class="sayi-orta">~40 dk</p><p>eğitim süresi (Deney I: ~4 dk)</p></div>
+</div>
+<aside>Deney I'de 0'ları modele vermedik. Peki verseydik ne olurdu? Bunu Ek Deney 1'de test ettik: 0'ları sanki kullanıcı kitaba 0 puan vermiş gibi eğitime ekledik. RMSE 1,66'dan 5,06'ya çıktı; model en basit yöntemden bile kötü. Eğitimin üçte ikisi 0 olunca model “insanlar kitapları sevmez” diye öğreniyor ve tahminlerin ortalaması 3,3'e düşüyor, gerçek ortalama ise 7,6. Bu deney, Deney I'de 0'ları ayırmanın neden zorunlu bir minimum düzenleme olduğunun kanıtı. Aynı zamanda projedeki en etkili ön işleme adımı da bu.</aside>
+</section>

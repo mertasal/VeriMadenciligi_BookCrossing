@@ -1,0 +1,28 @@
+<section id="yontem">
+<p class="ust">Problem ve algoritma</p>
+<h2>SVD++: gizli faktörler + örtük geri bildirim</h2>
+<div class="iki">
+<div class="kolon">
+<p class="kod">tahmin = μ + b_u + b_i<br>&#160;&#160;&#160;&#160;&#160;+ q_i · (p_u + |N(u)|^(-1/2) · Σ y_j)</p>
+<ul>
+<li>μ: genel puan ortalaması</li>
+<li>b_u, b_i: kullanıcının ve kitabın ortalamadan sapması</li>
+<li>p_u, q_i: kullanıcı ve kitabın 20 boyutlu gizli faktörleri</li>
+<li>y_j: kullanıcının puanladığı kitaplardan gelen örtük bilgi</li>
+</ul>
+<p class="kucuk soluk">Koren (2008); Surprise kütüphanesi (Hug, 2020). Model sadece (kullanıcı, kitap, puan) üçlüsünü kullanır.</p>
+</div>
+<div class="kolon">
+<h3>Sabit parametreler (iki deneyde aynı)</h3>
+<p class="kod">n_factors = 20 · n_epochs = 20<br>lr_all = 0,007 · reg_all = 0,02 · tohum = 42</p>
+<h3 style="margin-top:12px;">Deney düzeni</h3>
+<ul>
+<li>Açık puanlar %80 eğitim / %20 test (tohum 42)</li>
+<li>Test seti iki deneyde aynı: 86.735 puan, puan_id ile doğrulandı</li>
+<li>Metrikler: RMSE, MAE, Precision@K, Recall@K (K = 5, 10; puan ≥ 7 = ilgili)</li>
+<li><b>Deney I'deki tek düzenleme:</b> 0 puanlar ayrıldı (zorunlu minimum)</li>
+</ul>
+</div>
+</div>
+<aside>SVD++, kullanıcıları ve kitapları 20 boyutlu gizli faktörlerle temsil ediyor; ayrıca her kullanıcının hangi kitapları puanladığı bilgisini örtük geri bildirim olarak kullanıyor. Parametreleri ödevdeki gibi sabit tuttuk; iki deney de aynı ortak kod dosyasını kullanıyor, böylece yanlışlıkla değiştirilemiyor. Deney I'de yaptığımız tek düzenleme 0 puanları ayırmak. Bunun zorunlu olduğunu Ek Deney 1'de göstereceğiz: 0'lar puan sayılınca model kullanılamaz hale geliyor. Not: Surprise'ın SVD++'ı 0'ları ayrı bir örtük liste olarak alamıyor; örtük bilgi olarak sadece puanlanan kitapları kullanıyor.</aside>
+</section>

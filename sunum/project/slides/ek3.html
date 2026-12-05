@@ -1,0 +1,11 @@
+<section id="ek3">
+<p class="ust">Ek Deney 3</p>
+<h2>Baskıları birleştirmeli mi? Doğrulamayla karar</h2>
+<img class="sekil" src="{{05_ek3_test}}" alt="10 tohumla test sonuçları: RMSE'de Deney I ve ayrı baskı varyantı aynı düzeyde, birleştiren Deney II yukarıda; F1@10'da ayrı baskı en yüksek, Deney II en düşük." style="width:1400px; height:346px; align-self:center;">
+<div class="kartlar" style="margin-top:32px;">
+<div class="kart"><h3>1 · Karar: doğrulamada</h3><p>3 tohum ortalaması: birleştir 1,6564, ayrı baskı 1,6531 → ayrı baskı seçildi. Test setine bakılmadı.</p></div>
+<div class="kart mavi-ust"><h3>2 · Test: II düzeldi</h3><p>10 tohum: 1,6605 → 1,6577 (p = 0,0009). Birleştirilmiş kitaplarda kayıp tamamen geri geldi.</p></div>
+<div class="kart"><h3>3 · Ham veriyle aynı</h3><p>Deney I 1,6572: RMSE'de fark yok (p = 0,49). Sıralama metriklerinde binde 1'lik, önemsiz artış.</p></div>
+</div>
+<aside>Deney II'deki küçük kötüleşmenin kaynağı baskı birleştirmeydi ve bu karar doğrulama setinde test edilmemişti. Ek Deney 3'te bunu düzelttik. Önemli nokta: test sonucunu görüp “birleştirmeyelim” deseydik, test setine göre ayar yapmış olurduk. Bu yüzden kararı yine doğrulama setinde verdik; kuralı sonuçları görmeden önce belirledik. Doğrulamada ayrı baskı üç tohumda da daha iyiydi. Seçimden sonra teste baktık: Deney II'yi düzeltti ve ham veriyle eşitledi. Sıralama metriklerinde binde 1'lik bir artış var ama çok küçük ve birden fazla metrik test ettiğimiz için güçlü bir kanıt değil.</aside>
+</section>

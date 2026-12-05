@@ -1,0 +1,96 @@
+:root {
+  --koyu: #16233A;
+  --acik: #F6F5F1;
+  --acik2: #E9EDF0;
+  --metin: #3B4657;
+  --soluk: #5D6878;
+  --vurgu: #B04E16;
+  --mavi: #2F6690;
+  --kart: #FDFCF9;
+  --koyu-metin: #C9D3DE;
+  --koyu-vurgu: #F2A56E;
+  --vurgu-zemin: #F6E2D3;
+}
+
+body { font-family: 'Public Sans', Arial, sans-serif; }
+
+section {
+  box-sizing: border-box;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  background: var(--acik);
+  color: var(--metin);
+}
+section.alt { background: var(--acik2); }
+section.koyu { background: var(--koyu); color: var(--koyu-metin); }
+section.dipli { padding: 128px 128px 160px; }
+
+.ust { font-size: 24px; font-weight: 600; color: var(--vurgu); letter-spacing: 1px; margin: 0 0 16px; }
+.koyu .ust { color: var(--koyu-vurgu); }
+
+h1 { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1.05; color: var(--acik); margin: 0; }
+h2 { font-family: 'Rubik', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.1; color: var(--koyu); margin: 0 0 40px; }
+.koyu h2 { color: var(--acik); }
+h3 { font-family: 'Rubik', Arial, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.15; color: var(--koyu); margin: 0 0 12px; }
+
+p { font-size: 28px; line-height: 1.45; margin: 0; }
+ul { font-size: 28px; line-height: 1.45; margin: 0; padding-left: 36px; }
+li { margin: 0 0 14px; }
+.kucuk { font-size: 24px; line-height: 1.4; }
+.soluk { color: var(--soluk); }
+.koyu .soluk { color: var(--koyu-metin); }
+.vurgu { color: var(--vurgu); }
+.koyu .vurgu { color: var(--koyu-vurgu); }
+.mavi { color: var(--mavi); }
+
+.giris { font-size: 28px; line-height: 1.45; margin: 0 0 32px; }
+
+/* İki kolon */
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.genis-dar { display: grid; grid-template-columns: 3fr 2fr; gap: 56px; align-items: start; }
+.dar-genis { display: grid; grid-template-columns: 2fr 3fr; gap: 56px; align-items: start; }
+.kolon { display: flex; flex-direction: column; gap: 20px; }
+
+/* Kartlar */
+.kartlar { display: flex; gap: 32px; align-items: stretch; }
+.kart { flex: 1; box-sizing: border-box; background: var(--kart); border-top: 6px solid var(--vurgu); padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 12px; }
+.kart.mavi-ust { border-top: 6px solid var(--mavi); }
+.kart h3 { font-size: 34px; margin: 0; }
+.kart p { font-size: 24px; line-height: 1.4; }
+.izgara4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.izgara4 .kart { padding: 24px 26px 28px; }
+.izgara4 .kart h3 { font-size: 30px; }
+
+/* Büyük sayılar */
+.sayi { font-family: 'Rubik', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; color: var(--vurgu); margin: 0; }
+.sayi-orta { font-family: 'Rubik', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1.05; color: var(--vurgu); margin: 0; }
+.sayi-orta.mavi { color: var(--mavi); }
+
+/* Tablolar */
+table { width: 100%; font-family: 'Public Sans', Arial, sans-serif; font-size: 26px; color: var(--metin); }
+table.yogun { font-size: 24px; }
+tr.bas { background: var(--koyu); }
+tr.bas th { color: var(--acik); font-weight: 600; }
+tr.secili { background: var(--vurgu-zemin); }
+tr.ara { background: var(--kart); }
+.koyu table { color: var(--acik); }
+.koyu tr.bas { background: var(--vurgu); }
+.koyu tr.secili { background: #24365A; }
+
+/* Şekiller */
+.sekil { object-fit: contain; background: #FFFFFF; }
+.sekil-not { font-size: 24px; color: var(--soluk); margin: 12px 0 0; }
+
+/* Kod */
+.kod { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.5; background: var(--koyu); color: #E6EDF3; padding: 28px 32px; border-radius: 12px; white-space: nowrap; }
+.kod-baslik { font-size: 24px; font-weight: 600; color: var(--mavi); margin: 0 0 10px; }
+
+/* Dip not */
+.dip { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--soluk); }
+.koyu .dip { color: var(--koyu-metin); }
+
+/* Kapak */
+.kapak-ic { display: flex; flex-direction: column; justify-content: space-between; height: 824px; }
+.cizgi { width: 160px; height: 8px; background: var(--koyu-vurgu); }
+.yer-tutucu { box-sizing: border-box; border: 3px dashed var(--soluk); color: var(--soluk); padding: 16px 20px; font-size: 24px; }

@@ -1,0 +1,18 @@
+<section id="uzaklik" class="alt">
+<p class="ust">Benzerlik ve uzaklık ölçümleri</p>
+<h2>Uzaklık hesabında ölçekleme belirleyici</h2>
+<div class="dar-genis">
+<div class="kolon">
+<img class="sekil" src="{{03b_komsu_uyusmasi}}" alt="En yakın komşu uyuşma ısı haritası: ölçekli Minkowski ölçümleri birbiriyle yüzde 47 ile 87 arasında uyuşuyor, ölçeksiz Öklid ise hepsiyle yalnızca yüzde 9 ile 15 arasında." style="width:600px; height:450px;">
+<p class="sekil-not">3.000 kullanıcıda en yakın komşu iki ölçümde aynı mı? (%)</p>
+</div>
+<ul>
+<li><b>Minkowski ailesi</b> (Manhattan, Öklid, p = 3, Supremum): p büyüdükçe uzaklık tek bir özelliğe bağımlı hale geliyor.</li>
+<li><b>Ölçeklemeden:</b> ham Öklid'in en yakın komşusu, ölçekli ölçümlerle sadece %9–15 uyuşuyor. Kitap sayısı gibi sayımlar diğer özellikleri eziyor → log + Z-Score şart.</li>
+<li><b>Gower:</b> sayısal + nominal (ülke) + sıralı (yaş grubu) tek ölçüde; eksik ülke silinmeden hesaptan çıkarıldı.</li>
+<li><b>Kitap–kitap:</b> Harry Potter 1'in en yakın komşuları serinin diğer kitapları; sadece okuma davranışından.</li>
+<li><b>k-NN aykırılık:</b> 119 aykırı kullanıcı (süper okurlar, her kitaba 5 verenler, uç yaşlar); incelendi, silinmedi.</li>
+</ul>
+</div>
+<aside>Türetilmiş kullanıcı özellikleri (puan sayısı, ortalama puan, yaş gibi) üzerinde Minkowski ailesini karşılaştırdık. En önemli bulgu ölçekleme: ölçeklemeden Öklid uzaklığı hesaplanınca en yakın komşu neredeyse sadece “kaç kitap okudu” sorusuyla belirleniyor ve ölçekli ölçümlerle sadece yüzde 9–15 uyuşuyor. Karma veri için Gower uzaklığını kendimiz yazdık; eksik değeri olan özellik o çift için atlanıyor, böylece kullanıcıyı silmek veya doldurmak gerekmiyor. Kitap–kitap benzerliğinde Harry Potter'ın komşuları serinin diğer kitapları çıktı: içerik bilgisi vermeden, sadece kimin neyi okuduğundan. k-en yakın komşu ile 119 aykırı kullanıcı bulduk; bunları sildik değil, raporladık.</aside>
+</section>

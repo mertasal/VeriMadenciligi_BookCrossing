@@ -1,0 +1,20 @@
+<section id="kaynak" class="alt dipli">
+<p class="ust">Karşılaştırma: farkın kaynağı</p>
+<h2>Fark, baskıları birleştirmekten geliyor</h2>
+<table class="yogun">
+<tr class="bas"><th style="width:44%;">Test satırı grubu (tohum 42)</th><th style="width:12%; text-align:right;">Satır</th><th style="width:14%; text-align:right;">RMSE I</th><th style="width:14%; text-align:right;">RMSE II</th><th style="width:16%; text-align:right;">Farka katkı</th></tr>
+<tr class="secili"><td>Bilinen kitap, baskıları birleştirilmiş</td><td style="text-align:right;">19.534</td><td style="text-align:right;">1,6471</td><td style="text-align:right;">1,6532</td><td style="text-align:right;">%94</td></tr>
+<tr><td>Bilinen kitap, tek baskılı</td><td style="text-align:right;">31.594</td><td style="text-align:right;">1,6349</td><td style="text-align:right;">1,6368</td><td style="text-align:right;">%45</td></tr>
+<tr><td>Deney I'de yeni, Deney II'de tanınan *</td><td style="text-align:right;">2.240</td><td style="text-align:right;">1,6933</td><td style="text-align:right;">1,6907</td><td style="text-align:right;">−%5</td></tr>
+<tr><td>Sızıntılı satırlar (Ek Deney 2)</td><td style="text-align:right;">326</td><td style="text-align:right;">1,8047</td><td style="text-align:right;">1,7933</td><td style="text-align:right;">−%3</td></tr>
+</table>
+<div class="iki" style="margin-top:32px; align-items:center;">
+<img class="sekil" src="{{04_baski_permutasyon}}" alt="Permütasyon testi: rastgele karıştırılmış baskı etiketleriyle elde edilen 50 değerin hepsi, gerçek etiketlerle elde edilen değerin solunda kalıyor." style="width:760px; height:304px;">
+<div class="kolon">
+<h3>Neden?</h3>
+<p>Aynı eserin baskıları gerçekten biraz farklı puan alıyor: fark rastgele beklenenden %4,3 fazla, 50 permütasyonun hiçbiri ulaşamadı (p ≤ 0,02). Birleştirme bu baskıya özgü bilgiyi sildi.</p>
+</div>
+</div>
+<p class="dip">* Tek tohum; 10 tohumda bu grupta kazanç yok: 1,6936 → 1,6964, p = 0,32.</p>
+<aside>Farkın nereden geldiğini bulmak için test satırlarını gruplara ayırdık. Toplam hata artışının yüzde 94'ü tek bir gruptan geliyor: Deney I'in zaten tanıdığı, ama Deney II'de başka baskılarla tek kitapta birleştirdiğimiz kitaplar. Permütasyon testi aynı eserin farklı baskılarının gerçekten biraz farklı puan aldığını gösterdi; örneğin ciltli ve cep baskısını farklı okurlar alıyor olabilir. Deney I her baskıyı ayrı tuttuğu için bu bilgiyi kullanabiliyordu, biz birleştirince sildik. Dürüst olmak gerekirse ilk analizde “birleştirme yeni baskılara yardım ediyor” demiştik; 10 tohumla tekrar bakınca bunun doğrulanmadığını gördük ve düzelttik. Sızıntı ise farkın nedeni değil. Katkıların toplamı yüzde 100'ü aşıyor, çünkü tabloda olmayan küçük gruplarda Deney II biraz daha iyi; onlar negatif katkı yapıyor.</aside>
+</section>

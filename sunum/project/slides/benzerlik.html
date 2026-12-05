@@ -1,0 +1,11 @@
+<section id="benzerlik">
+<p class="ust">Benzerlik ve uzaklık ölçümleri</p>
+<h2>Kullanıcılar birbirine çok az benziyor</h2>
+<img class="sekil" src="{{03b_kullanici_benzerlik_matrisleri}}" alt="En aktif 30 kullanıcı için dört benzerlik matrisi: kosinüs en fazla 0,12, merkezlenmiş kosinüs eksi 0,015 ile 0,028 arası, Jaccard en fazla 0,076, simple matching 0,948 ile 0,997 arası." style="width:1450px; height:343px; align-self:center;">
+<div class="kartlar" style="margin-top:32px;">
+<div class="kart"><h3>Benzerlikler çok düşük</h3><p>En aktif 30 kullanıcıda bile kosinüs ≤ 0,12, Jaccard ≤ 0,076. Ortak kitap çok az; komşuluk tabanlı yöntemler zorlanır.</p></div>
+<div class="kart mavi-ust"><h3>Kosinüs ≈ Jaccard</h3><p>Sıra korelasyonu 0,83. Puanlar 7–10'a yığıldığı için puan benzerliği pratikte “ortak kitap var mı?” sorusuna dönüşüyor.</p></div>
+<div class="kart"><h3>Simple matching uymuyor</h3><p>Herkes herkese %95'ten fazla benzer: iki kullanıcının da okumadığı kitaplar benzerlik sayılıyor. Seyrek ikili veride Jaccard kullanılmalı.</p></div>
+</div>
+<aside>Benzerlik ölçümlerini en aktif 30 kullanıcı üzerinde karşılaştırdık. En aktif kullanıcılar arasında bile benzerlik çok düşük, çünkü ortak okudukları kitap çok az. Kosinüs ve Jaccard neredeyse aynı sıralamayı veriyor. Simple matching ise her çifti yüzde 95'ten fazla benzer gösteriyor; çünkü 298 bin kitabın neredeyse hepsini iki kullanıcı da okumamış ve bu “ortak yokluk” benzerlik sayılıyor. Simple matching'e göre en benzer iki kullanıcı, sosyal ağ grafiğinde kimseyle bağlantısı olmayan iki kullanıcı çıktı. Bu yüzden okudu/okumadı gibi asimetrik ikili veride Jaccard doğru ölçü.</aside>
+</section>

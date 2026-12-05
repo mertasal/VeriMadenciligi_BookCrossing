@@ -1,0 +1,20 @@
+<section id="kalite" class="alt dipli">
+<p class="ust">Her yöntemin etkisi: veri kalitesi</p>
+<h2>Önce / sonra karşılaştırması</h2>
+<table class="yogun">
+<tr class="bas"><th style="width:32%;">Özellik</th><th style="width:14%; text-align:right;">Önce</th><th style="width:14%; text-align:right;">Sonra</th><th style="width:40%;">Yöntem</th></tr>
+<tr><td>Eksik yaş</td><td style="text-align:right;">110.762</td><td style="text-align:right;">0</td><td>Aykırı → NaN, ülke medyanıyla doldurma</td></tr>
+<tr><td>Aykırı yaş</td><td style="text-align:right;">1.248</td><td style="text-align:right;">0</td><td>Alan kuralı (5–100) → doldurma</td></tr>
+<tr><td>Hatalı yayın yılı</td><td style="text-align:right;">4.644</td><td style="text-align:right;">0</td><td>Düzeltme + yazar → yayınevi → genel</td></tr>
+<tr><td>Farklı ülke yazımı</td><td style="text-align:right;">708</td><td style="text-align:right;">204</td><td>Eşleme tablosu + pycountry</td></tr>
+<tr><td>HTML kodlu metin hücresi</td><td style="text-align:right;">20.956</td><td style="text-align:right;">0</td><td>html.unescape</td></tr>
+<tr><td>Bozuk karakterli metin hücresi</td><td style="text-align:right;">10.515</td><td style="text-align:right;">675</td><td>ftfy + çift kat onarım</td></tr>
+<tr><td>Geçersiz ISBN (Ratings)</td><td style="text-align:right;">10.798</td><td style="text-align:right;">9.102</td><td>Kanıta dayalı ISBN onarımı</td></tr>
+<tr><td>Aynı kitabın fazladan ISBN'i</td><td style="text-align:right;">25.403</td><td style="text-align:right;">0</td><td>Entity identification (kitap_id)</td></tr>
+<tr><td>Eğitimdeki kitap</td><td style="text-align:right;">158.852</td><td style="text-align:right;">147.386</td><td>Entity identification</td></tr>
+<tr><td>Eğitim kaydı (modele giren)</td><td style="text-align:right;">346.936</td><td style="text-align:right;">345.990</td><td>Sızıntı (346) + tekrar ortalaması (600)</td></tr>
+<tr class="ara"><td>Toplam puan kaydı (0'lar dahil)</td><td style="text-align:right;">1.149.780</td><td style="text-align:right;">1.149.780</td><td>Hiç puan silinmedi</td></tr>
+</table>
+<p class="dip">Silinen kayıtlar: 314 tekrarlanan kitap kaydı (ISBN'de x/X farkı) ve 346 sızıntılı eğitim satırı; gerekçeleriyle 03_silme_raporu.csv'de.</p>
+<aside>Bu tablo ön işlemenin veri kalitesine etkisini gösteriyor. Eksik yaş 110 binden sıfıra indi, HTML kodları tamamen temizlendi, bozuk karakterler yüzde 94 azaldı, 25 bin fazladan ISBN doğru esere bağlandı. Hiçbir puan kaydı silinmedi. Silinen tek kayıtlar 314 kez iki kere girilmiş kitap kaydı ve test ile çakışan 346 eğitim satırı; bunların her birini neden sildiğimizi raporladık. Bozuk karakterlerin 675'i otomatik onarılamadı; elle onarım yapmadık, çünkü modele girmiyorlar.</aside>
+</section>

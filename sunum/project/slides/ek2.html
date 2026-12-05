@@ -1,0 +1,12 @@
+<section id="ek2" class="alt">
+<p class="ust">Ek Deney 2</p>
+<h2>Silmeseydik ne olurdu?</h2>
+<p class="giris">Aynı test, üç eğitim seti: A silmesiz · B sadece sızıntı silindi · C tam ön işleme (Deney II).</p>
+<img class="sekil" src="{{05_ek2_silmenin_etkisi}}" alt="Solda üç varyantın RMSE'si: A 1,6591, B 1,6578, C 1,6585. Sağda sızıntılı 326 test satırında RMSE: A 1,55, B 1,92, C 1,79; diğer satırlarda üçü aynı." style="width:1250px; height:385px; align-self:center;">
+<div class="kartlar" style="margin-top:32px;">
+<div class="kart"><h3>Genelde fark yok</h3><p>RMSE 1,6591 / 1,6578 / 1,6585. Silinen 946 satır, eğitimin %0,27'si.</p></div>
+<div class="kart mavi-ust"><h3>Sızıntılı 326 satır</h3><p>Silmesiz model 1,55; sızıntı silinince 1,79–1,92. Model cevabı eğitimde görmüştü.</p></div>
+<div class="kart"><h3>Sonuç</h3><p>Sızıntı silme performans için değil, deneyin geçerliliği için yapıldı.</p></div>
+</div>
+<aside>“Silmesek ne olur?” sorusunu test ettik. Tüm test setinde üç varyant arasında fark yok; silinen satırlar eğitimin binde 3'ü. Ama sızıntılı 326 test satırına bakınca fark açık: silmesiz model bu satırlarda çok daha başarılı görünüyor, çünkü aynı kullanıcının aynı esere verdiği puanı eğitimde görmüş. Bu başarı sahte. Yani sızıntıyı performans için değil, test setinin bağımsız kalması için sildik. Tekrar eden çiftlerin ortalamasını almak ise sonucu değiştirmedi.</aside>
+</section>

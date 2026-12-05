@@ -1,0 +1,11 @@
+<section id="tohum">
+<p class="ust">Karşılaştırma: fark gerçek mi?</p>
+<h2>10 tohum ve bootstrap ile istatistiksel test</h2>
+<img class="sekil" src="{{04_tohum_analizi}}" alt="10 farklı tohumla RMSE, MAE ve F1@10: Deney II'nin noktaları Deney I'in noktalarından ayrık; RMSE ve MAE'de biraz yukarıda, F1@10'da biraz aşağıda." style="width:1440px; height:360px; align-self:center;">
+<div class="kartlar" style="margin-top:32px;">
+<div class="kart"><h3>Eğitimin rastgeleliği</h3><p>10 tohum ortalaması: RMSE 1,6572 → 1,6605 (+0,0033). Tohumlar arası std 0,0012. Welch p &lt; 0,0001: fark tutarlı.</p></div>
+<div class="kart mavi-ust"><h3>Test örneklemi</h3><p>Bootstrap %95 GA [−0,0022; +0,0049] sıfırı içeriyor; Wilcoxon p = 0,64. Başka bir test örneğinde fark ters çıkabilirdi.</p></div>
+<div class="kart"><h3>Yorum</h3><p>Deney II çok az ama tutarlı biçimde kötü; etki %0,2, pratikte önemsiz. Tek tohumla bakılsaydı fark yarısı kadar görünürdü.</p></div>
+</div>
+<aside>SVD++ rastgele başladığı için aynı veriyle bile farklı tohum farklı sonuç verir. Bu yüzden iki deneyi 10'ar farklı tohumla tekrar eğittik. Deney II'nin noktaları Deney I'inkilerden ayrık duruyor: fark eğitim rastgeleliğinden büyük ve istatistiksel olarak anlamlı. Ama test satırlarını yeniden örnekleyince, yani bootstrap ile bakınca, güven aralığı sıfırı içeriyor. Sonuç: Deney II çok az ama tutarlı biçimde kötü, etki yüzde 0,2 ve pratikte önemsiz. Tek tohumla rapor etseydik farkı yarısı kadar görecektik; bu yüzden çoklu tohum analizi önemliydi.</aside>
+</section>

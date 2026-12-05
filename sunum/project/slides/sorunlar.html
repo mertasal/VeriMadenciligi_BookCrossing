@@ -1,0 +1,19 @@
+<section id="sorunlar" class="alt">
+<p class="ust">Veri problemleri</p>
+<h2>Sorun envanteri: ne bulduk, nasıl çözdük?</h2>
+<table class="yogun">
+<tr class="bas"><th style="width:11%;">Tablo</th><th style="width:40%;">Problem</th><th style="width:18%;">Etkilenen</th><th style="width:31%;">Çözüm</th></tr>
+<tr><td>Ratings</td><td>0 = puan değil, örtük etkileşim</td><td>716.109</td><td>Açık puanlardan ayrıldı</td></tr>
+<tr><td>Users</td><td>Yaş eksik</td><td>110.762 (%39,7)</td><td>Ülke medyanıyla doldurma</td></tr>
+<tr><td>Users</td><td>Aykırı yaş (5'ten küçük, 100'den büyük)</td><td>1.248</td><td>Alan kuralı → doldurma</td></tr>
+<tr><td>Users</td><td>Konum tek metin, ülke yazımları farklı</td><td>708 yazım</td><td>Ayrıştırma + eşleme</td></tr>
+<tr><td>Books</td><td>Hatalı yayın yılı (0, 2006 sonrası, kayık satır)</td><td>4.644</td><td>Düzeltme + doldurma</td></tr>
+<tr><td>Books</td><td>HTML kodu (&amp;amp; vb.)</td><td>20.956</td><td>html.unescape</td></tr>
+<tr><td>Books</td><td>Bozuk karakter (mojibake)</td><td>10.515</td><td>ftfy + çift kat onarım</td></tr>
+<tr><td>Books</td><td>Aynı eser, farklı ISBN (baskılar)</td><td>25.403 ISBN</td><td>Entity identification</td></tr>
+<tr><td>Ratings</td><td>Geçersiz ISBN biçimi</td><td>10.798</td><td>Kanıta dayalı onarım</td></tr>
+<tr><td>Ratings</td><td>Books'ta olmayan ISBN</td><td>118.644</td><td>Tutuldu (model ISBN kullanır)</td></tr>
+<tr><td>Tümü</td><td>Aşırı seyreklik, uzun kuyruk</td><td>Matris %99,997 boş</td><td>Doğrulamada test edildi</td></tr>
+</table>
+<aside>EDA aşamasında her tabloyu tek tek inceleyip bir sorun envanteri çıkardık. Kural şuydu: önce düzelt, düzeltilemiyorsa eksik yap ve doldur, silmek son çare. En büyük sorunlar: 0 puanlar, yaşın yüzde 40'ının eksik olması, aynı kitabın farklı baskılarının farklı ISBN'lerle gelmesi ve 21 bin hücrede HTML kodu. Tam tekrar eden satır yoktu. Books'ta olmayan ISBN'lere puan verilmiş satırları silmedik, çünkü model sadece ISBN'i kullanıyor; kitap bilgisine ihtiyacı yok.</aside>
+</section>

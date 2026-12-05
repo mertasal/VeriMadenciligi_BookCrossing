@@ -1,0 +1,32 @@
+<section id="dogrulama">
+<p class="ust">Her yöntemin etkisi: model</p>
+<h2>Model kararları doğrulama setinde seçildi</h2>
+<p class="giris">Eğitim setinin %10'u doğrulama için ayrıldı. Test seti hiçbir seçimde kullanılmadı.</p>
+<div class="iki">
+<div class="kolon">
+<h3>Seyrek filtre (en az puan sayısı)</h3>
+<table class="yogun">
+<tr class="bas"><th style="width:44%;">Kullanıcı, kitap</th><th style="width:22%; text-align:right;">Kalan veri</th><th style="width:34%; text-align:right;">RMSE</th></tr>
+<tr class="secili"><td>1, 1 (filtre yok)</td><td style="text-align:right;">%100</td><td style="text-align:right;">1,648 ← seçildi</td></tr>
+<tr><td>3, 1</td><td style="text-align:right;">%82</td><td style="text-align:right;">1,658</td></tr>
+<tr><td>5, 1</td><td style="text-align:right;">%75</td><td style="text-align:right;">1,666</td></tr>
+<tr><td>1, 2</td><td style="text-align:right;">%69</td><td style="text-align:right;">1,668</td></tr>
+<tr><td>1, 5</td><td style="text-align:right;">%45</td><td style="text-align:right;">1,699</td></tr>
+<tr><td>5, 5</td><td style="text-align:right;">%29</td><td style="text-align:right;">1,726</td></tr>
+</table>
+</div>
+<div class="kolon">
+<h3>Puan normalizasyonu</h3>
+<table class="yogun">
+<tr class="bas"><th style="width:60%;">Yöntem</th><th style="width:40%; text-align:right;">RMSE</th></tr>
+<tr class="secili"><td>Yok</td><td style="text-align:right;">1,648 ← seçildi</td></tr>
+<tr><td>Z-Score</td><td style="text-align:right;">1,680</td></tr>
+<tr><td>Min-Max</td><td style="text-align:right;">1,685</td></tr>
+<tr><td>Ortalama merkezleme</td><td style="text-align:right;">1,693</td></tr>
+<tr><td>Ondalık ölçekleme</td><td style="text-align:right;">2,753</td></tr>
+</table>
+</div>
+</div>
+<p class="kucuk" style="margin-top:28px;">SVD++'ın kullanıcı/kitap sapma terimleri normalizasyonun işini zaten yapıyor; filtre ise veriyi azaltıp daha çok test satırını soğuk başlangıca itiyor. Baskı birleştirme kararı burada test edilmemişti → Ek Deney 3.</p>
+<aside>Modelin gördüğü veriyi değiştiren kararları test setine bakarak değil, eğitim setinin içinden ayırdığımız doğrulama setinde verdik; aksi halde test setine göre ayar yapmış olurduk. Seyrek filtrelerin hepsi sonucu kötüleştirdi; normalizasyon yöntemlerinin hepsi de. Nedeni SVD++'ın yapısı: zaten her kullanıcının ve kitabın ortalamadan sapmasını kendisi öğreniyor. Bir eksiğimiz vardı: aynı eserin baskılarını birleştirme kararını burada test etmemiştik. Bunu sonradan Ek Deney 3'te yaptık ve önemli çıktı.</aside>
+</section>

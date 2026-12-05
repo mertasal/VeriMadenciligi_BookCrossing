@@ -1,0 +1,24 @@
+<section id="deney1" class="alt dipli">
+<p class="ust">Deney I sonuçları</p>
+<h2>Ham veri ile SVD++: RMSE 1,657</h2>
+<div class="iki">
+<div class="kolon">
+<table>
+<tr class="bas"><th style="width:60%;">Metrik</th><th style="width:40%; text-align:right;">Deney I</th></tr>
+<tr><td>RMSE</td><td style="text-align:right;">1,657</td></tr>
+<tr><td>MAE</td><td style="text-align:right;">1,275</td></tr>
+<tr><td>Precision@10</td><td style="text-align:right;">0,691</td></tr>
+<tr><td>Recall@10</td><td style="text-align:right;">0,705</td></tr>
+<tr><td>F1@10</td><td style="text-align:right;">0,698</td></tr>
+<tr class="ara"><td>Referans: herkese ortalama</td><td style="text-align:right;">RMSE 1,850</td></tr>
+</table>
+<p class="kucuk">Model, en basit tahmin yönteminden ~%10 daha iyi. NDCG@10 (0,965) ve HitRate@10 (≈1) ayırt edici değil: test kullanıcılarının çoğunun yalnızca 1–5 test kitabı var.</p>
+</div>
+<div class="kolon">
+<img class="sekil" src="{{02_deney1_soguk_baslangic_rmse}}" alt="Soğuk başlangıç gruplarına göre RMSE: ikisi de biliniyor 1,64, sadece kullanıcı biliniyor 1,63, sadece kitap biliniyor 1,74, ikisi de yeni 1,98." style="width:800px; height:349px;">
+<p class="kucuk">Test kitaplarının <b>%32,7</b>'si eğitimde hiç yok (soğuk başlangıç). Kullanıcı da kitap da yeniyse RMSE 1,98'e çıkıyor.</p>
+</div>
+</div>
+<p class="dip">Eğitim: 346.936 açık puan · 68.312 kullanıcı · 158.852 kitap · Test: 86.735 puan</p>
+<aside>Deney I'de RMSE 1,657 ve MAE 1,275 çıktı. Herkese ortalama puanı söyleyen en basit yöntem 1,850 veriyor; yani model yaklaşık yüzde 10 daha iyi. Test kitaplarının üçte biri eğitimde hiç geçmiyor; bu soğuk başlangıç problemi. Hem kullanıcı hem kitap yeniyse model sadece genel ortalamayı söyleyebiliyor ve hata en yüksek. NDCG ve Hit Rate neredeyse 1 çıktığı için onları ayırt edici bulmadık; karşılaştırmada RMSE ve MAE'yi esas aldık. Bu kararı Deney II'den önce verdik.</aside>
+</section>

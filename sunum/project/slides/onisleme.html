@@ -1,0 +1,16 @@
+<section id="onisleme">
+<p class="ust">Ön işleme yöntemleri</p>
+<h2>Kural: önce düzelt, silmek son çare</h2>
+<div class="izgara4">
+<div class="kart"><h3>Eksik değer</h3><p>Yaş: 5 yöntem karşılaştırıldı, ülke medyanı seçildi. Yıl: yazar → yayınevi → genel medyan.</p></div>
+<div class="kart"><h3>Aykırı değer</h3><p>Yaş için alan kuralı, IQR, Z-Score ve DBSCAN karşılaştırıldı; 5–100 alan kuralı seçildi.</p></div>
+<div class="kart"><h3>Metin onarımı</h3><p>html.unescape, ftfy ve çift kat bozuk karakter onarımı. Ülke yazımları 708 → 204.</p></div>
+<div class="kart"><h3>Ayrıklaştırma, PCA</h3><p>Yaş: eşit genişlik, eşit frekans, düzleştirme. PCA: 2 bileşen ≈ %65 varyans. Örnekleme: SRSWOR, SRSWR, tabakalı.</p></div>
+<div class="kart mavi-ust"><h3>Bütünleştirme</h3><p>Aynı başlık + yazar → tek kitap_id (entity identification). Kanıta dayalı ISBN onarımı.</p></div>
+<div class="kart mavi-ust"><h3>Sızıntı kontrolü</h3><p>Test ile aynı (kullanıcı, eser) çifti olan 346 eğitim satırı çıkarıldı.</p></div>
+<div class="kart mavi-ust"><h3>Normalizasyon</h3><p>Ortalama merkezleme, Z-Score, Min-Max ve ondalık ölçekleme karşılaştırıldı.</p></div>
+<div class="kart mavi-ust"><h3>Seyrek filtre</h3><p>Az puanlı kullanıcı ve kitapları çıkarmanın 8 farklı eşiği karşılaştırıldı.</p></div>
+</div>
+<p class="kucuk soluk" style="margin-top:28px;">Üst sıra (turuncu çizgi): veri kalitesi ve analiz; modele girmez. Alt sıra (mavi çizgi): modelin gördüğü veriyi değiştirir; normalizasyon ve seyrek filtre doğrulama setinde test edildi.</p>
+<aside>Ön işlemede kuralımız şuydu: yanlış bir değeri önce düzeltmeye çalış; düzeltilemiyorsa eksik yap ve doldur; silmek son çare ve silinen her şey gerekçesiyle raporlanır. Her adımda birden fazla yöntemi karşılaştırıp en iyisini seçtik. Örneğin eksik yaş için 5 yöntem denedik; bilinen değerlerin bir kısmını gizleyip hangi yöntemin onları en iyi tahmin ettiğine baktık. Burada önemli bir ayrım var: SVD++ sadece kullanıcı, kitap ve puanı görüyor. Yaş, ülke, yıl gibi temizlikler veri kalitesi için; modele girmiyor. Modelin girdisini değiştiren adımlardan normalizasyon ve seyrek filtreyi doğrulama setinde test ettik; baskı birleştirmeyi ise sonradan Ek Deney 3'te test ettik.</aside>
+</section>

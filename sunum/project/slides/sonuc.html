@@ -1,0 +1,12 @@
+<section id="sonuc" class="alt">
+<p class="ust">Sonuç</p>
+<h2>Ne öğrendik?</h2>
+<ol style="font-size:30px; line-height:1.4; margin:0; padding-left:44px;">
+<li style="margin:0 0 22px;"><b>Veri kalitesi arttı, RMSE değişmedi.</b> Eksik yaş, bozuk metin, hatalı ISBN ve tekrar eden kitaplar düzeldi; tahmin başarısı aynı kaldı.</li>
+<li style="margin:0 0 22px;"><b>SVD++ sadece (kullanıcı, kitap, puan) görüyor.</b> Yaş, ülke, yıl modele girmiyor; asıl sınır verinin %99,997 seyrekliği.</li>
+<li style="margin:0 0 22px;"><b>En kritik adım 0'ları ayırmaktı.</b> Sızıntı kontrolü ise performans için değil, deneyin geçerliliği için gerekliydi.</li>
+<li style="margin:0 0 22px;"><b>Modeli etkileyen her karar doğrulanmalı.</b> Doğrulanmamış baskı birleştirme sonucu biraz kötüleştirdi; doğrulamayla düzeltilince ham veriyle aynı oldu.</li>
+<li style="margin:0;"><b>Tek tohum yanıltabilir.</b> 10 tohum ve bootstrap ile hem eğitimin hem test örnekleminin rastgeleliği ölçüldü.</li>
+</ol>
+<aside>Sonuç olarak beş şey öğrendik. Ön işleme verinin kalitesini belirgin biçimde artırdı ama SVD++'ın başarısını değiştirmedi; bunun nedeni modelin sadece kullanıcı, kitap ve puan üçlüsünü görmesi ve sorunun asıl kaynağının seyreklik olması. En önemli ön işleme kararı 0'ların anlamını doğru yorumlamaktı. Baskı birleştirme örneği bize modeli etkileyen her kararı doğrulama setinde test etmemiz gerektiğini öğretti. Son olarak tek bir rastgele tohumla yapılan karşılaştırmanın yanıltıcı olabileceğini gördük; bu yüzden sonuçları istatistiksel testlerle destekledik.</aside>
+</section>
