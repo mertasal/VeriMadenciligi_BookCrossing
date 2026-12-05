@@ -45,7 +45,7 @@ Python 3.14 ile test edildi. Tüm rastgele işlemler `SEED = 42` ile sabitlenmi�
 - [x] 03b_benzerlik — kosinüs, düzeltilmiş kosinüs, Jaccard, simple matching, Hamming, Minkowski ailesi, sıralı veri, Gower, sosyal ağ, k-NN aykırı değer
 - [x] 04_deney2 — ön işlenmiş veri + SVD++ (RMSE 1,6585 · MAE 1,276); 10 tohum analizi, bootstrap, soğuk başlangıç, farkın kaynağı
 - [x] 05_ek_deneyler — 0'lar puan olarak (RMSE 5,06); silme işlemlerinin etkisi; baskı birleştirme kararı doğrulama setinde (Ek Deney 3)
-- [ ] Sunum
+- [x] Sunum (Slides artifact: https://claude.ai/artifact/Qpm2qJULHEGcz5NZsxeWgt — kapak ve katkı slaytlarındaki isim/numaralar doldurulacak)
 
 ## Ana sonuç
 
