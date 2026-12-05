@@ -1,13 +1,18 @@
 """
-"SVD++ bu proje için doğru seçim miydi?" sorusuna sayıyla cevap: Deney I'in AYNI eğitim/test bölmesinde
-iki basit modeli daha çalıştırır ve SVD++'ın 10 tohumluk sonuçlarıyla karşılaştırır.
+"SVD++ bu proje için doğru seçim miydi?" sorusuna sayıyla cevap. Üç model karşılaştırılır:
 
   - BaselineOnly : sadece r̂ = μ + b_u + b_i  (faktör yok). Rastgelelik içermez, bir kez eğitilir.
   - SVD          : r̂ = μ + b_u + b_i + q_iᵀ p_u. SVD++ ile AYNI parametreler (20 faktör, 20 tur, lr 0,007,
-                   reg 0,02) ve aynı 10 tohum. SVD++'tan tek farkı örtük geri bildirim terimi (y_j) yok.
+                   reg 0,02) ve aynı tohumlar. SVD++'tan tek farkı örtük geri bildirim terimi (y_j) yok.
+  - SVD++        : projenin modeli.
 
+Üç soru, üç veri:
+  1. Doğrulama : Deney I eğitiminin içinden ayrılan doğrulama setinde hangi model iyi? (test seti kullanılmaz)
+  2. Deney I   : aynı soru test setinde (ham veri).
+  3. Deney II ve "ayrı baskı" (Ek Deney 3'ün son süreci): ön işlemenin etkisi SVD'de de SVD++'taki gibi mi?
+
+SVD++'ın test sonuçları yeniden eğitilmez: 04 (tohum_analizi) ve 05 (ek_deney3) önbelleklerinden okunur.
 Her eğitimin sonucu diske yazılır (data/processed/06_model); yarıda kesilirse sadece eksikler yapılır.
-SVD++ sonuçları yeniden eğitilmez, src/tohum_analizi'nin önbelleğinden okunur.
 
 Komut satırından: python -m src.model_karsilastirma
 """
@@ -19,16 +24,44 @@ import pandas as pd
 from scipy import stats
 from surprise import SVD, BaselineOnly, Dataset, Reader
 
-from src import ortak, tohum_analizi
+from src import ek_deney3, ortak, tohum_analizi
 
 KLASOR = ortak.ISLENMIS / "06_model"
 TABLO = ortak.PROJE / "outputs" / "tables"
+TOHUMLAR = tohum_analizi.TOHUMLAR                 # test için 10 tohum (04 ile aynı)
+DOGRULAMA_TOHUMLARI = [42, 1, 2]                  # doğrulama için 3 tohum (03 ve Ek Deney 3 ile aynı)
+MODELLER = ["BaselineOnly", "SVD", "SVD++"]
+VERILER = ["Doğrulama", "Deney I", "Deney II", "Ayrı baskı"]
 
 
-def _egit(model_adi, tohum, egitim):
-    """İstenen modeli Deney I eğitim verisiyle eğitir; (model, saniye) döndürür."""
+def veriyi_hazirla(veri):
+    """(eğitim tablosu, değerlendirme tablosu, kullanıcı kolonu, kitap kolonu) döndürür.
+
+    Değerlendirme tablosu puan_id'ye göre sıralıdır; böylece aynı satırların tahminleri yan yana karşılaştırılabilir.
+    """
+    if veri == "Doğrulama":
+        egitim, _ = ortak.bolmeyi_oku()                       # sadece Deney I'in EĞİTİM kısmı
+        egitim, degerlendirme = ortak.dogrulama_bol(egitim)   # %10'u doğrulama (tohum 42)
+        return egitim, degerlendirme.sort_values("puan_id"), "User-ID", "ISBN"
+    if veri == "Deney I":
+        egitim, test = ortak.bolmeyi_oku()
+        return egitim, test.sort_values("puan_id"), "User-ID", "ISBN"
+    if veri == "Deney II":
+        k = {"kullanici_id": str, "kitap_id": str}
+        egitim = pd.read_csv(ortak.ISLENMIS / "egitim_islenmis.csv", dtype=k)
+        test = pd.read_csv(ortak.ISLENMIS / "test_islenmis.csv", dtype=k)
+        return egitim, test.sort_values("puan_id"), "kullanici_id", "kitap_id"
+    # "Ayrı baskı": Ek Deney 3'te doğrulamanın seçtiği süreç (ön işleme var, baskılar birleştirilmez)
+    egitim, test = ek_deney3.satirlari_hazirla()
+    return ek_deney3.birlestir(egitim, "isbn_onarilmis"), test, "kullanici_id", "isbn_onarilmis"
+
+
+def _egit(model_adi, tohum, egitim, kullanici, kitap):
+    """İstenen modeli eğitir; (model, saniye) döndürür."""
+    if model_adi == "SVD++":
+        return ortak.svdpp_egit(egitim, kullanici=kullanici, kitap=kitap, tohum=tohum)
     reader = Reader(rating_scale=(1, 10))
-    trainset = Dataset.load_from_df(egitim[["User-ID", "ISBN", "puan"]], reader).build_full_trainset()
+    trainset = Dataset.load_from_df(egitim[[kullanici, kitap, "puan"]], reader).build_full_trainset()
     if model_adi == "BaselineOnly":
         model = BaselineOnly(verbose=False)          # varsayılan: ALS, 10 tur, reg_u=15, reg_i=10
     else:
@@ -40,86 +73,121 @@ def _egit(model_adi, tohum, egitim):
     return model, time.time() - bas
 
 
-def tek_egitim(model_adi, tohum):
-    """Bir modeli bir tohumla eğitir, test eder; metrikleri (.json) ve tahminleri (.npy) diske yazar."""
-    egitim, test = ortak.bolmeyi_oku()
-    test = test.sort_values("puan_id")              # SVD++ önbelleğiyle aynı satır sırası
-    model, sure = _egit(model_adi, tohum, egitim)
-    tahmin = ortak.tahmin_et(model, test)
+def _dosya(veri, model_adi, tohum):
+    return KLASOR / f"{veri.replace(' ', '_')}_{model_adi}_{tohum}"
+
+
+def tek_egitim(veri, model_adi, tohum):
+    """Bir modeli bir veriyle ve bir tohumla eğitir; metrikleri (.json) ve tahminleri (.npy) diske yazar."""
+    egitim, degerlendirme, kullanici, kitap = veriyi_hazirla(veri)
+    model, sure = _egit(model_adi, tohum, egitim, kullanici, kitap)
+    tahmin = ortak.tahmin_et(model, degerlendirme, kullanici=kullanici, kitap=kitap)
     m = ortak.tum_metrikler(tahmin)
-    m.update({"model": model_adi, "tohum": tohum, "Eğitim süresi (sn)": sure})
-    yol = KLASOR / f"{model_adi}_{tohum}"
+    m.update({"veri": veri, "model": model_adi, "tohum": tohum, "Eğitim süresi (sn)": sure})
+    yol = _dosya(veri, model_adi, tohum)
     np.save(yol.with_suffix(".npy"), np.array([p.est for p in tahmin]))
     yol.with_suffix(".json").write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
-    print(f"  {model_adi} tohum {tohum}: RMSE {m['RMSE']:.4f} ({sure:.0f} sn)", flush=True)
+    print(f"  {veri} · {model_adi} · tohum {tohum}: RMSE {m['RMSE']:.4f} ({sure:.0f} sn)", flush=True)
     return m
 
 
 def egitimler():
-    """Yapılacak (model, tohum) listesi. BaselineOnly rastgele değil: tek eğitim yeter."""
-    return [("BaselineOnly", 42)] + [("SVD", t) for t in tohum_analizi.TOHUMLAR]
+    """Bu betiğin yaptığı (veri, model, tohum) listesi. BaselineOnly rastgele değil: tek eğitim yeter.
+    SVD++'ın test sonuçları 04/05 önbelleklerinde olduğu için burada sadece doğrulamada eğitilir."""
+    liste = []
+    for veri in VERILER:
+        tohumlar = DOGRULAMA_TOHUMLARI if veri == "Doğrulama" else TOHUMLAR
+        liste.append((veri, "BaselineOnly", 42))
+        liste += [(veri, "SVD", t) for t in tohumlar]
+        if veri == "Doğrulama":
+            liste += [(veri, "SVD++", t) for t in tohumlar]
+    return liste
 
 
 def calistir():
-    """Eksik eğitimleri SIRAYLA yapar (bellek yetsin diye paralel değil), sonra tabloları yazar."""
+    """Eksik eğitimleri SIRAYLA yapar (bellek yetsin diye paralel değil), sonra tabloları yazar.
+    Hızlı modeller önce: SVD++ doğrulama eğitimleri (her biri birkaç dakika) en sona kalır."""
     KLASOR.mkdir(parents=True, exist_ok=True)
-    for model_adi, tohum in egitimler():
-        if not (KLASOR / f"{model_adi}_{tohum}.json").exists():
-            tek_egitim(model_adi, tohum)
+    sirali = sorted(egitimler(), key=lambda e: e[1] == "SVD++")
+    for veri, model_adi, tohum in sirali:
+        if not _dosya(veri, model_adi, tohum).with_suffix(".json").exists():
+            tek_egitim(veri, model_adi, tohum)
     return tablolari_yaz()
 
 
-def tablolari_yaz():
-    """Üç modelin metrik özetini, SVD++ ile Welch testini ve soğuk başlangıç kırılımını kaydeder."""
-    # 1) Tüm sonuçları tek tabloda topla: SVD++ (Deney I) tohum önbelleğinden, diğerleri 06_model'den
+def sonuclari_oku():
+    """Tüm sonuçları tek tabloda ve tüm tahminleri tek sözlükte toplar: {(veri, model, tohum): dizi}."""
+    satirlar, tahminler = [], {}
+    for veri, model_adi, tohum in egitimler():
+        yol = _dosya(veri, model_adi, tohum)
+        satirlar.append(json.loads(yol.with_suffix(".json").read_text(encoding="utf-8")))
+        tahminler[(veri, model_adi, tohum)] = np.load(yol.with_suffix(".npy"))
+    # SVD++ test sonuçları: Deney I ve II tohum analizinden (04), ayrı baskı Ek Deney 3'ten (05)
     svdpp, svdpp_tahmin = tohum_analizi.sonuclari_oku()
-    svdpp = svdpp[svdpp["deney"] == "Deney I"].drop(columns="deney").assign(model="SVD++")
-    digerleri = pd.DataFrame([json.loads((KLASOR / f"{m}_{t}.json").read_text(encoding="utf-8"))
-                              for m, t in egitimler()])
-    hepsi = pd.concat([digerleri, svdpp], ignore_index=True)
+    for _, r in svdpp.iterrows():
+        satirlar.append({**r.drop("deney").to_dict(), "veri": r["deney"], "model": "SVD++"})
+        tahminler[(r["deney"], "SVD++", r["tohum"])] = svdpp_tahmin[(r["deney"], r["tohum"])]
+    for t in ek_deney3.TEST_TOHUMLARI:
+        yol = ek_deney3._dosya("test", "ayri_baski", t)
+        m = json.loads(yol.with_suffix(".json").read_text(encoding="utf-8"))
+        satirlar.append({**m, "veri": "Ayrı baskı", "model": "SVD++"})
+        tahminler[("Ayrı baskı", "SVD++", t)] = np.load(yol.with_suffix(".npy"))
+    return pd.DataFrame(satirlar), tahminler
 
-    # 2) Model başına ortalama ve standart sapma (BaselineOnly'de tek değer → std yok)
+
+def _welch(a, b):
+    """İki grup RMSE'si için Welch t testi; (fark, t, p)."""
+    t, p = stats.ttest_ind(a, b, equal_var=False)
+    return a.mean() - b.mean(), t, p
+
+
+def tablolari_yaz():
+    hepsi, tahminler = sonuclari_oku()
     metrikler = ["RMSE", "MAE", "Precision@10", "Recall@10", "NDCG@10", "Eğitim süresi (sn)"]
-    ozet = hepsi.groupby("model")[metrikler].agg(["mean", "std"]).round(4)
+
+    # 1) Her (veri, model) için ortalama ve standart sapma (BaselineOnly'de tek değer → std yok)
+    ozet = hepsi.groupby(["veri", "model"])[metrikler].agg(["mean", "std"]).round(4)
     ozet.columns = [f"{a} {'ort' if b == 'mean' else 'std'}" for a, b in ozet.columns]
-    ozet.insert(0, "eğitim sayısı", hepsi.groupby("model").size())
-    ozet = ozet.loc[["BaselineOnly", "SVD", "SVD++"]]
+    ozet.insert(0, "eğitim sayısı", hepsi.groupby(["veri", "model"]).size())
+    ozet = ozet.reindex([(v, m) for v in VERILER for m in MODELLER])
     ozet.to_csv(TABLO / "06_model_karsilastirma.csv", encoding="utf-8-sig")
 
-    # 3) SVD ile SVD++ farkı tesadüf mü? 10'ar tohumun RMSE'si üzerinde Welch t testi
-    a = hepsi.loc[hepsi["model"] == "SVD", "RMSE"]
-    b = hepsi.loc[hepsi["model"] == "SVD++", "RMSE"]
-    t, p = stats.ttest_ind(a, b, equal_var=False)
-    test_tablosu = pd.DataFrame([{"karşılaştırma": "SVD − SVD++ (RMSE)", "fark": a.mean() - b.mean(),
-                                  "t": t, "p": p}]).round(6)
-    test_tablosu.to_csv(TABLO / "06_model_testi.csv", index=False, encoding="utf-8-sig")
+    # 2) Testler. a) Model farkı (doğrulama ve Deney I'de SVD − SVD++)
+    #             b) Ön işlemenin etkisi her modelde (Deney II − Deney I, Ayrı baskı − Deney I)
+    rmse = lambda v, m: hepsi.loc[(hepsi["veri"] == v) & (hepsi["model"] == m), "RMSE"]
+    testler = []
+    for v in ["Doğrulama", "Deney I"]:
+        testler.append(("model", v, "SVD − SVD++", *_welch(rmse(v, "SVD"), rmse(v, "SVD++"))))
+    for m in ["SVD", "SVD++"]:
+        for v in ["Deney II", "Ayrı baskı"]:
+            testler.append(("ön işleme", m, f"{v} − Deney I", *_welch(rmse(v, m), rmse("Deney I", m))))
+    testler = pd.DataFrame(testler, columns=["soru", "veri / model", "karşılaştırma", "fark", "t", "p"])
+    testler.to_csv(TABLO / "06_model_testi.csv", index=False, encoding="utf-8-sig")
 
-    # 4) Soğuk başlangıç kırılımı: test satırını kullanıcı/kitap eğitimde var mı diye 4 gruba ayır
-    egitim, test = ortak.bolmeyi_oku()
-    test = test.sort_values("puan_id").reset_index(drop=True)
-    k_var = test["User-ID"].isin(set(egitim["User-ID"]))
-    i_var = test["ISBN"].isin(set(egitim["ISBN"]))
+    # 3) Soğuk başlangıç kırılımı (Deney I testi): test satırını kullanıcı/kitap eğitimde var mı diye 4 gruba ayır
+    egitim, test, _, _ = veriyi_hazirla("Deney I")
+    k_var = test["User-ID"].isin(set(egitim["User-ID"])).values
+    i_var = test["ISBN"].isin(set(egitim["ISBN"])).values
     grup = np.select([k_var & i_var, k_var & ~i_var, ~k_var & i_var],
                      ["ikisi de biliniyor", "sadece kullanıcı", "sadece kitap"], "ikisi de yeni")
-    # Her model için her tohumun tahmin dizisi. DİKKAT: tahminlerin ortalaması alınmaz (o bir topluluk
-    # modeli olur ve tek modelden iyi çıkar); her tohumun grup RMSE'si ayrı hesaplanıp sonra ortalanır.
-    tahminler = {"BaselineOnly": [np.load(KLASOR / "BaselineOnly_42.npy")],
-                 "SVD": [np.load(KLASOR / f"SVD_{t}.npy") for t in tohum_analizi.TOHUMLAR],
-                 "SVD++": [svdpp_tahmin[("Deney I", t)] for t in tohum_analizi.TOHUMLAR]}
     gercek = test["puan"].values
     satirlar = []
     for g in ["ikisi de biliniyor", "sadece kullanıcı", "sadece kitap", "ikisi de yeni"]:
         maske = grup == g
         satir = {"grup": g, "satır payı (%)": 100 * maske.mean()}
-        for ad, diziler in tahminler.items():
-            rmseler = [np.sqrt(np.mean((tah[maske] - gercek[maske]) ** 2)) for tah in diziler]
-            satir[f"{ad} RMSE"] = np.mean(rmseler)
+        for m in MODELLER:
+            # DİKKAT: tahminlerin ortalaması alınmaz (o bir topluluk modeli olur ve tek modelden iyi çıkar);
+            # her tohumun grup RMSE'si ayrı hesaplanıp sonra ortalanır.
+            diziler = [d for (v, mm, _), d in tahminler.items() if v == "Deney I" and mm == m]
+            satir[f"{m} RMSE"] = np.mean([np.sqrt(np.mean((d[maske] - gercek[maske]) ** 2)) for d in diziler])
         satirlar.append(satir)
     soguk = pd.DataFrame(satirlar).round(4)
     soguk.to_csv(TABLO / "06_model_soguk_baslangic.csv", index=False, encoding="utf-8-sig")
 
-    print(ozet.to_string(), test_tablosu.to_string(index=False), soguk.to_string(index=False), sep="\n\n")
-    return ozet, test_tablosu, soguk
+    with pd.option_context("display.width", 250, "display.max_columns", 30):
+        print(ozet[["eğitim sayısı", "RMSE ort", "RMSE std", "MAE ort", "Eğitim süresi (sn) ort"]].to_string(),
+              testler.to_string(index=False), soguk.to_string(index=False), sep="\n\n")
+    return ozet, testler, soguk
 
 
 if __name__ == "__main__":
