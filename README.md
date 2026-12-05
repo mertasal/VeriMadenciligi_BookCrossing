@@ -19,6 +19,7 @@ src/ortak.py       İki deneyin ORTAK kodu: bölme, SVD++ parametreleri, metrikl
 src/temizlik.py    Metin onarımı, ISBN onarımı, ülke standardizasyonu
 src/tohum_analizi.py  Deney I ve II'yi 10 tohumla tekrar eğitir (sonuçları önbelleğe yazar)
 src/ek_deney3.py   Baskıları birleştir / ayrı tut: doğrulama ve test eğitimleri (önbellekli)
+src/model_karsilastirma.py  SVD++'ı düz SVD ve BaselineOnly ile karşılaştırır (doğrulama, Deney I, II, ayrı baskı)
 ```
 
 ## Kurulum ve çalıştırma (Windows)
@@ -45,6 +46,7 @@ Python 3.14 ile test edildi. Tüm rastgele işlemler `SEED = 42` ile sabitlenmi�
 - [x] 03b_benzerlik — kosinüs, düzeltilmiş kosinüs, Jaccard, simple matching, Hamming, Minkowski ailesi, sıralı veri, Gower, sosyal ağ, k-NN aykırı değer
 - [x] 04_deney2 — ön işlenmiş veri + SVD++ (RMSE 1,6585 · MAE 1,276); 10 tohum analizi, bootstrap, soğuk başlangıç, farkın kaynağı
 - [x] 05_ek_deneyler — 0'lar puan olarak (RMSE 5,06); silme işlemlerinin etkisi; baskı birleştirme kararı doğrulama setinde (Ek Deney 3)
+- [x] 06 model karşılaştırma (`python -m src.model_karsilastirma`) — doğrulamada ve testte düz SVD (1,6421) ve BaselineOnly (1,6492) SVD++'tan (1,6572) iyi; ön işlemenin etkisi SVD'de de aynı (baskı birleştirme az kötüleştiriyor, ayrı baskı = ham)
 - [x] Sunum (Slides artifact: https://claude.ai/artifact/Qpm2qJULHEGcz5NZsxeWgt — kapak ve katkı slaytlarındaki isim/numaralar doldurulacak)
 
 ## Ana sonuç
