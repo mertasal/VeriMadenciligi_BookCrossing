@@ -3,12 +3,13 @@
 <h2>Ön işlemenin etkisi tek tabloda</h2>
 <table>
 <tr class="bas"><th style="width:22%;">Deney</th><th style="width:40%;">Eğitim verisi</th><th style="width:16%; text-align:right;">RMSE (tohum 42)</th><th style="width:22%; text-align:right;">RMSE (10 tohum)</th></tr>
-<tr><td>Ek Deney 1</td><td>Ham, 0'lar puan sayıldı</td><td style="text-align:right;">5,0641</td><td style="text-align:right;">—</td></tr>
+<tr><td>Ek Deney 1</td><td>Ham, 0'lar puan sayıldı</td><td style="text-align:right;">5,0641</td><td style="text-align:right; color:var(--acik);">tek tohum*</td></tr>
 <tr class="secili"><td>Deney I</td><td>Ham, sadece 0'lar ayrıldı</td><td style="text-align:right;">1,6570</td><td style="text-align:right;">1,6572 ± 0,0012</td></tr>
 <tr><td>Deney II</td><td>Tam ön işleme, baskılar birleşik</td><td style="text-align:right;">1,6585</td><td style="text-align:right;">1,6605 ± 0,0013</td></tr>
 <tr class="secili"><td>Ek Deney 3</td><td>Ön işleme, baskılar ayrı</td><td style="text-align:right;">1,6601</td><td style="text-align:right;">1,6577 ± 0,0017</td></tr>
 </table>
 <p style="margin-top:48px; font-size:32px; color:var(--acik);">En kritik adım 0'ları doğru yorumlamaktı: RMSE 5,06 → 1,66.</p>
 <p style="margin-top:16px;">Diğer adımlar veri kalitesini ve deneyin geçerliliğini artırdı, ama SVD++'ın puan tahmin başarısını değiştirmedi. Aynı test seti, aynı parametreler; ± tohumlar arası standart sapma.</p>
-<aside>Bütün deneyleri tek tabloda topladık. İlk satır, 0'ları puan sayan modelin ne kadar kötü olduğunu gösteriyor. Deney I ile ön işlemeli deneyler arasındaki farklar ise binde birler düzeyinde. Deney II çok az kötüydü; bunun nedeni doğrulanmamış baskı birleştirme kararıydı. Bu karar doğrulamayla düzeltilince sonuç ham veriyle aynı oldu. Yani bu veri setinde ön işlemenin asıl kazancı model performansında değil, verinin doğruluğunda ve deneyin güvenilirliğinde. Tohum 42 ile 10 tohum ortalamasının sıralaması farklı; bu da tek tohumla karar vermenin neden yanıltıcı olabileceğini gösteriyor.</aside>
+<p style="margin-top:8px; font-size:22px; color:var(--acik);">* Ek Deney 1 yalnız tohum 42 ile eğitildi (~40 dk). Fark 3,4 puan; tohumlar arası oynama ±0,002'nin altında, sonucu değiştirmez.</p>
+<aside>Bütün deneyleri tek tabloda topladık. İlk satır, 0'ları puan sayan modelin ne kadar kötü olduğunu gösteriyor. Onu tek tohumla eğittik: bir eğitim 40 dakika sürüyor ve 3,4 puanlık fark, tohumların yarattığı binde birlik oynamanın binlerce katı. Deney I ile ön işlemeli deneyler arasındaki farklar ise binde birler düzeyinde. Deney II çok az kötüydü; bunun nedeni doğrulanmamış baskı birleştirme kararıydı. Bu karar doğrulamayla düzeltilince sonuç ham veriyle aynı oldu. Yani bu veri setinde ön işlemenin asıl kazancı model performansında değil, verinin doğruluğunda ve deneyin güvenilirliğinde. Tohum 42 ile 10 tohum ortalamasının sıralaması farklı; bu da tek tohumla karar vermenin neden yanıltıcı olabileceğini gösteriyor.</aside>
 </section>
