@@ -7,6 +7,11 @@ sadece eksik eğitimler yapılır. Parametreler ortak.MODEL_PARAMETRELERI ile ay
 Komut satırından: python -m src.tohum_analizi
 """
 import json
+import os
+
+# Her paralel süreç OpenBLAS'ı tek iş parçacığıyla kullansın. Aksi halde Windows'ta her süreç 16 çekirdek için
+# ayrı bellek ayırmaya çalışıyor ve bellek yetmeyince süreç çöküyor. Sonuçları değiştirmez (SVD++ BLAS kullanmaz).
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 import numpy as np
 import pandas as pd
