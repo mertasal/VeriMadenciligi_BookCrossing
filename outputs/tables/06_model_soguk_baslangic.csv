@@ -1,0 +1,5 @@
+﻿grup,satır payı (%),BaselineOnly RMSE,SVD RMSE,SVD++ RMSE
+ikisi de biliniyor,59.2517,1.6122,1.6164,1.6414
+sadece kullanıcı,29.2685,1.6577,1.6246,1.6261
+sadece kitap,8.0683,1.7329,1.734,1.7347
+ikisi de yeni,3.4115,1.9766,1.9766,1.9766

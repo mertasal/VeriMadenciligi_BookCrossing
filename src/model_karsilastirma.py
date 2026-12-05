@@ -101,15 +101,19 @@ def tablolari_yaz():
     i_var = test["ISBN"].isin(set(egitim["ISBN"]))
     grup = np.select([k_var & i_var, k_var & ~i_var, ~k_var & i_var],
                      ["ikisi de biliniyor", "sadece kullanıcı", "sadece kitap"], "ikisi de yeni")
-    tahminler = {"BaselineOnly": np.load(KLASOR / "BaselineOnly_42.npy"),
-                 "SVD": np.mean([np.load(KLASOR / f"SVD_{t}.npy") for t in tohum_analizi.TOHUMLAR], axis=0),
-                 "SVD++": np.mean([svdpp_tahmin[("Deney I", t)] for t in tohum_analizi.TOHUMLAR], axis=0)}
+    # Her model için her tohumun tahmin dizisi. DİKKAT: tahminlerin ortalaması alınmaz (o bir topluluk
+    # modeli olur ve tek modelden iyi çıkar); her tohumun grup RMSE'si ayrı hesaplanıp sonra ortalanır.
+    tahminler = {"BaselineOnly": [np.load(KLASOR / "BaselineOnly_42.npy")],
+                 "SVD": [np.load(KLASOR / f"SVD_{t}.npy") for t in tohum_analizi.TOHUMLAR],
+                 "SVD++": [svdpp_tahmin[("Deney I", t)] for t in tohum_analizi.TOHUMLAR]}
+    gercek = test["puan"].values
     satirlar = []
     for g in ["ikisi de biliniyor", "sadece kullanıcı", "sadece kitap", "ikisi de yeni"]:
         maske = grup == g
         satir = {"grup": g, "satır payı (%)": 100 * maske.mean()}
-        for ad, tah in tahminler.items():
-            satir[f"{ad} RMSE"] = np.sqrt(np.mean((tah[maske] - test["puan"].values[maske]) ** 2))
+        for ad, diziler in tahminler.items():
+            rmseler = [np.sqrt(np.mean((tah[maske] - gercek[maske]) ** 2)) for tah in diziler]
+            satir[f"{ad} RMSE"] = np.mean(rmseler)
         satirlar.append(satir)
     soguk = pd.DataFrame(satirlar).round(4)
     soguk.to_csv(TABLO / "06_model_soguk_baslangic.csv", index=False, encoding="utf-8-sig")

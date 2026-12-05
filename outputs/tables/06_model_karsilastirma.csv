@@ -1,0 +1,4 @@
+﻿model,eğitim sayısı,RMSE ort,RMSE std,MAE ort,MAE std,Precision@10 ort,Precision@10 std,Recall@10 ort,Recall@10 std,NDCG@10 ort,NDCG@10 std,Eğitim süresi (sn) ort,Eğitim süresi (sn) std
+BaselineOnly,1,1.6492,,1.2804,,0.7191,,0.7499,,0.9653,,2.2093,
+SVD,10,1.6421,0.0008,1.2635,0.0006,0.6895,0.0005,0.703,0.0004,0.9647,0.0002,5.2818,0.6541
+SVD++,10,1.6572,0.0012,1.2755,0.001,0.6909,0.0005,0.7044,0.0005,0.964,0.0003,296.678,99.9371
