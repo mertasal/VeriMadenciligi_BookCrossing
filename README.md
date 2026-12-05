@@ -18,6 +18,7 @@ outputs/tables/    İstatistik ve sonuç tabloları (CSV)
 src/ortak.py       İki deneyin ORTAK kodu: bölme, SVD++ parametreleri, metrikler
 src/temizlik.py    Metin onarımı, ISBN onarımı, ülke standardizasyonu
 src/tohum_analizi.py  Deney I ve II'yi 10 tohumla tekrar eğitir (sonuçları önbelleğe yazar)
+src/ek_deney3.py   Baskıları birleştir / ayrı tut: doğrulama ve test eğitimleri (önbellekli)
 ```
 
 ## Kurulum ve çalıştırma (Windows)
@@ -43,19 +44,20 @@ Python 3.14 ile test edildi. Tüm rastgele işlemler `SEED = 42` ile sabitlenmi�
 - [x] 03_preprocessing — temizleme, bütünleştirme, entity identification, dönüştürme, ayrıklaştırma, indirgeme, doğrulama ile seçimler
 - [x] 03b_benzerlik — kosinüs, düzeltilmiş kosinüs, Jaccard, simple matching, Hamming, Minkowski ailesi, sıralı veri, Gower, sosyal ağ, k-NN aykırı değer
 - [x] 04_deney2 — ön işlenmiş veri + SVD++ (RMSE 1,6585 · MAE 1,276); 10 tohum analizi, bootstrap, soğuk başlangıç, farkın kaynağı
-- [x] 05_ek_deneyler — 0'lar puan olarak (RMSE 5,06); silme işlemlerinin etkisi
+- [x] 05_ek_deneyler — 0'lar puan olarak (RMSE 5,06); silme işlemlerinin etkisi; baskı birleştirme kararı doğrulama setinde (Ek Deney 3)
 - [ ] Sunum
 
 ## Ana sonuç
 
-| | Deney I (ham) | Deney II (ön işlenmiş) |
-|---|---|---|
-| RMSE (tohum 42) | 1,6570 | 1,6585 |
-| RMSE (10 tohum ortalaması ± std) | 1,6572 ± 0,0012 | 1,6605 ± 0,0013 |
-| MAE (tohum 42) | 1,2746 | 1,2762 |
-| F1@10 (tohum 42) | 0,6982 | 0,6968 |
+| | Deney I (ham) | Deney II (ön işlenmiş) | Deney II' (Ek Deney 3: baskılar ayrı) |
+|---|---|---|---|
+| RMSE (tohum 42) | 1,6570 | 1,6585 | 1,6601 |
+| RMSE (10 tohum ortalaması ± std) | 1,6572 ± 0,0012 | 1,6605 ± 0,0013 | 1,6577 ± 0,0017 |
+| MAE (10 tohum ortalaması) | 1,2755 | 1,2772 | 1,2763 |
+| F1@10 (10 tohum ortalaması) | 0,6976 | 0,6963 | 0,6983 |
 
-Ön işleme veri kalitesini belirgin şekilde artırdı ama tahmin başarısını değiştirmedi (RMSE binde 3 kötüleşti). Fark, aynı eserin
-baskılarının birleştirilmesinden geliyor; ayrıntılar `04_deney2` not defterinin sonuç bölümünde.
+Ön işleme veri kalitesini belirgin şekilde artırdı ama tahmin başarısını değiştirmedi. Deney II'deki küçük kötüleşme (RMSE binde 3)
+aynı eserin baskılarının birleştirilmesinden geliyor; bu karar doğrulama setinde test edilince baskıları ayrı tutmak seçildi (Ek Deney 3)
+ve bu ayarla ön işlenmiş veri RMSE'de ham veriyle aynı sonucu verdi (p = 0,49). Ayrıntılar `04_deney2` ve `05_ek_deneyler` sonuç bölümlerinde.
 
 Tohum analizini yeniden üretmek için: `python -m src.tohum_analizi` (bellek: süreç başına ~2 GB).
